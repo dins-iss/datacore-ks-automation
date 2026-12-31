@@ -3,7 +3,7 @@
         "SQL_SERVER": "PPNA-PRD-DBW01,4400;",
         "SQL_DATABASE": "DATACORE",
         "UI_BASE_URL": "",
-        "API_DOC_BASE_URL": "https://dataarch-services.uat.us.issapps.com/tool/openApi/docs/DataCoreServices",
+        "API_DOC_BASE_URL": "https://dataarch-services.uat.us.issapps.com/tool/openApi/docs",
         "PYODBC_01_SERVER_SSMS_ENGINE": "mssql+pyodbc://PPNA-PRD-DBW01,4400/DATACORE?driver=ODBC+Driver+17+for+SQL+Server&trusted_connection=yes",
         "PYODBC_13_SERVER_SSMS_ENGINE": "mssql+pyodbc://VSNA-UAT-DBW13,4400/DATACORE?driver=ODBC+Driver+17+for+SQL+Server&trusted_connection=yes",
         "MONGO_CONNECTION_STRING": "mongodb://{userName}:{password}@mng001.uat.issapps.com/?directConnection=true&authMechanism=DEFAULT&tlsAllowInvalidHostnames=true&tlsAllowInvalidCertificates=true"
@@ -12,7 +12,7 @@
         "SQL_SERVER": "PPNA-PRD-DBW01,4400",
         "SQL_DATABASE": "DATACORE",
         "UI_BASE_URL": "",
-        "API_DOC_BASE_URL": "https://dataarch-services.issapps.com/tool/openApi/docs/DataCoreServices",
+        "API_DOC_BASE_URL": "https://dataarch-services.issapps.com/tool/openApi/docs",
         "PYODBC_01_SERVER_SSMS_ENGINE": "mssql+pyodbc://PPNA-PRD-DBW01,4400/DATACORE?driver=ODBC+Driver+17+for+SQL+Server&trusted_connection=yes",
         "PYODBC_13_SERVER_SSMS_ENGINE": "mssql+pyodbc://VPNA-PRD-DBW13.ad.issgovernance.com,4400/DATACORE?driver=ODBC+Driver+17+for+SQL+Server&trusted_connection=yes",
         "MONGO_CONNECTION_STRING": "mongodb://{userName}:{password}@mng001.prod.issapps.com/?tls=false&directConnection=true&authMechanism=DEFAULT"

@@ -52,7 +52,7 @@ The repository includes API/SP inventories, connection templates, stored-procedu
 
    ```powershell
    python -m pip install --upgrade pip
-   python -m pip install jupyter pandas sqlalchemy pyodbc pymongo requests openpyxl
+   python -m pip install jupyter pandas sqlalchemy pyodbc pymongo requests openpyxl python-dotenv
    ```
 
    Alternatively, install the core packages from the repository file:
@@ -95,6 +95,24 @@ Use approved UAT or production credentials. Do not commit real passwords or cred
 The SQL Server notebooks currently use Windows Authentication and predefined UAT/production server and database values. Update those values only if your environment requires different endpoints.
 
 The framework template keeps API URLs and SQL connection URLs in environment configuration, with secret values referenced by environment-variable name rather than stored in the repository. OpenAPI describes the API operations and request contracts; the API-to-SP relationship must still be reviewed and recorded explicitly in the mapping file. The `.example` files contain fake values and are not runtime configuration.
+
+### Rendering a curl template
+
+Copy `.env.example` to `.env` and set `DATACORE_UAT_API_TOKEN` and/or
+`DATACORE_PROD_API_TOKEN`. The `.env` file is gitignored. Environment-specific
+API documentation URLs come from `Notebooks/config.json`; the renderer derives
+the service origin for the request URL and `Origin` header.
+
+Render a template from `Curls/` with:
+
+```powershell
+python customUtils\render_curl.py datacore.board.v2.txt --environment uat
+```
+
+The rendered curl command, including its token, is written to standard output.
+Avoid saving or sharing that output. For production or shared deployments,
+prefer an approved secret manager (for example, Azure Key Vault) over a local
+`.env` file.
 
 The current notebook does not yet execute API requests or consume the example mapping. Its API route list and SP master list are separate inventories, and the input extractor is still a prototype. The next implementation step is to ingest a real OpenAPI document, create reviewed operation-to-SP bindings, then build the reusable runner and pairwise scenario generation on top of that catalog.
 

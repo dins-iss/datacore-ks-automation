@@ -1,0 +1,17 @@
+curl --url '{API_DOC_BASE_URL}/DataCoreServices/board' \
+  -H 'Accept: */*' \
+  -H 'Accept-Language: en-GB,en-US;q=0.9,en;q=0.8' \
+  -H 'Connection: keep-alive' \
+  -H 'Content-Type: application/json' \
+  -H 'Origin: {API_DOC_BASE_URL}' \
+  -H 'Referer: {API_DOC_BASE_URL}/tool/openApi/docs/DataCoreServices/board' \
+  -H 'Sec-Fetch-Dest: empty' \
+  -H 'Sec-Fetch-Mode: cors' \
+  -H 'Sec-Fetch-Site: same-origin' \
+  -H 'User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36' \
+  -H 'life_time_token_user: datacore-ks-automation' \
+  -H 'sec-ch-ua: "Google Chrome";v="159", "Not/A)Brand";v="8", "Chromium";v="159"' \
+  -H 'sec-ch-ua-mobile: ?0' \
+  -H 'sec-ch-ua-platform: "Windows"' \
+  -H 'x-iss-authtoken: {x-iss-authtoken}' \
+  --data-raw $'{\n  "_type": "V2",\n  "entityIDs": "7614,543331",\n  "personIDs": "3576,85682,2426",\n  "startDate": "2016-01-01",\n  "endDate": "2020-01-01",\n  "latestYN": true\n}'

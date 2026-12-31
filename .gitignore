@@ -1,4 +1,7 @@
 individualConfigs/
+.env
+.env.*
+!.env.example
 # Ignore Python cache directories at any depth
 __pycache__/
 

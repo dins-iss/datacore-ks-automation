@@ -1,3 +1,4 @@
 pandas
 sqlalchemy
 pymongo
+python-dotenv
