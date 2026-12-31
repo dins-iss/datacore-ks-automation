@@ -44,14 +44,7 @@ The repository also contains sample cURL API paths and configuration templates u
    cd "C:\path\to\DataCore KS Automation"
    ```
 
-3. Create and activate a virtual environment:
-
-   ```powershell
-   py -3.11 -m venv .venv
-   .\.venv\Scripts\Activate.ps1
-   ```
-
-4. Install Jupyter and the required Python packages:
+3. Install Jupyter and the required Python packages:
 
    ```powershell
    python -m pip install --upgrade pip
@@ -65,7 +58,23 @@ The repository also contains sample cURL API paths and configuration templates u
    python -m pip install jupyter pyodbc requests openpyxl
    ```
 
-5. Verify that **ODBC Driver 17 for SQL Server** is installed. It is referenced by the SQL Server notebooks for Windows Authentication.
+4. Verify that **ODBC Driver 17 for SQL Server** is installed. It is referenced by the SQL Server notebooks for Windows Authentication.
+
+## Preventing Notebook Outputs in Commits
+
+This repository configures `nbstripout` as a **pre-commit hook**. From **Git Bash**, navigate to the repository root and install/register the hook:
+
+```bash
+python -m pip install pre-commit
+pre-commit install
+```
+
+The hook configuration is in `.pre-commit-config.yaml`. `pre-commit install` registers it in the local clone's `.git/hooks/pre-commit`; repeat these setup commands after cloning on another machine. On commit, the hook strips notebook outputs and execution counts from staged `.ipynb` files. If it updates a notebook, Git may stop that commit; stage the cleaned notebook and commit again:
+
+```bash
+git add Notebooks/dqa_automation.ipynb
+git commit -m "Describe your change"
+```
 
 ## Configuration
 
