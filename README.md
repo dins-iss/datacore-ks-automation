@@ -10,7 +10,7 @@ DataCore KS Automation is a Python/Jupyter-based workspace for API, SQL Server, 
 - Retrieving database records into Pandas DataFrames for validation and comparison.
 - Supporting API response, input, and database consistency checks.
 
-The repository also contains sample cURL API paths and configuration templates under `Curls/`, `individualConfigs/`, and `Sample outputs/`.
+The repository includes API/SP inventories, connection templates, stored-procedure helpers, and local configuration examples.
 
 ## Repository Structure
 
@@ -18,12 +18,16 @@ The repository also contains sample cURL API paths and configuration templates u
 - `Notebooks/config.json` - UAT and production connection configuration.
 - `Notebooks/requirements.ipynb` - notebook that installs missing Python packages.
 - `Notebooks/requirement.txt` - core Python packages.
+- `Notebooks/config.example.json` - non-secret framework configuration template.
 - `Notebooks/ssms_connection.ipynb` - SQL Server connections and `run_uat()` / `run_prod()` helpers.
 - `Notebooks/mongo_connections.ipynb` - MongoDB connector and `find_to_df()` helper.
+- `Subagents/InputExtractor/` - current stored-procedure parameter extraction prototype.
+- `catalog/api_sp_map.example.yaml` - illustrative OpenAPI operation, SP binding, and manual-scenario mapping.
+- `catalog/procedures/` - tracked SP snapshots for human and LLM context (populated by the notebook).
 - `MCP API Automation list.txt` - API paths included in the automation scope.
-- `Curls/` - cURL request examples.
+- `dcssp_masterlist.txt` - SP names available for suite-wide retrieval.
 - `individualConfigs/` - MongoDB Compass connection configuration examples.
-- `Sample outputs/` - sample generated or captured output.
+- `local/temp/` - gitignored run output and scratch cache.
 
 ## Prerequisites
 
@@ -90,6 +94,10 @@ Use approved UAT or production credentials. Do not commit real passwords or cred
 
 The SQL Server notebooks currently use Windows Authentication and predefined UAT/production server and database values. Update those values only if your environment requires different endpoints.
 
+The framework template keeps API URLs and SQL connection URLs in environment configuration, with secret values referenced by environment-variable name rather than stored in the repository. OpenAPI describes the API operations and request contracts; the API-to-SP relationship must still be reviewed and recorded explicitly in the mapping file. The `.example` files contain fake values and are not runtime configuration.
+
+The current notebook does not yet execute API requests or consume the example mapping. Its API route list and SP master list are separate inventories, and the input extractor is still a prototype. The next implementation step is to ingest a real OpenAPI document, create reviewed operation-to-SP bindings, then build the reusable runner and pairwise scenario generation on top of that catalog.
+
 ## Running the Automation
 
 1. Open Jupyter from the repository root:
@@ -108,6 +116,7 @@ The main notebook performs the following actions:
 - Runs `requirements.ipynb` to ensure required Python packages are available.
 - Sets up SQL Server UAT and production helpers.
 - Sets up MongoDB connections after credentials are configured.
+- Retrieves stored procedure definitions from SQL Server. The raw CSV stays under gitignored `local/temp/db/procs`; reviewed `.sql` snapshots are written under tracked `catalog/procedures/`.
 
 ## Available Data Helpers
 

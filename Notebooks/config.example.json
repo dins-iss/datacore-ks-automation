@@ -1,0 +1,43 @@
+{
+  "framework": {
+    "default_environment": "uat",
+    "environments": {
+      "uat": {
+        "api": {
+          "base_url": "https://api-uat.example.invalid",
+          "openapi_source": "../catalog/openapi/openapi.yaml",
+          "auth": {
+            "type": "bearer",
+            "token_env": "DATACORE_UAT_API_TOKEN"
+          },
+          "timeout_seconds": 30
+        },
+        "sql": {
+          "connection_url_env": "DATACORE_UAT_SQLALCHEMY_URL"
+        }
+      },
+      "prod": {
+        "api": {
+          "base_url": "https://api-prod.example.invalid",
+          "openapi_source": "../catalog/openapi/openapi.yaml",
+          "auth": {
+            "type": "bearer",
+            "token_env": "DATACORE_PROD_API_TOKEN"
+          },
+          "timeout_seconds": 30
+        },
+        "sql": {
+          "connection_url_env": "DATACORE_PROD_SQLALCHEMY_URL"
+        }
+      }
+    },
+    "api_sp_mapping": "../catalog/api_sp_map.yaml",
+    "procedure_cache": "../catalog/procedures",
+    "scenario_generation": {
+      "strategy": "pairwise",
+      "include_boundary_values": true,
+      "max_scenarios_per_operation": 64,
+      "seed": 42
+    }
+  }
+}

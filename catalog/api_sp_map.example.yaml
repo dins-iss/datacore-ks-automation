@@ -1,0 +1,47 @@
+# Illustrative only. Replace these fake operations and procedures with reviewed mappings.
+openapi_document: openapi/openapi.yaml
+
+operations:
+  - operation_id: getSampleWidget
+    method: GET
+    path: /v1/widgets/{widgetId}
+    stored_procedures:
+      - database: ExampleDb
+        schema: dbo
+        name: usp_GetWidget
+        parameter_bindings:
+          "@WidgetId": path.widgetId
+          "@IncludeHistory": query.includeHistory
+    manual_scenarios:
+      - id: get-existing-widget
+        request:
+          path:
+            widgetId: 42
+          query:
+            includeHistory: false
+        expected:
+          status: 200
+
+  - operation_id: searchSampleWidgets
+    method: POST
+    path: /v1/widgets/search
+    stored_procedures:
+      - database: ExampleDb
+        schema: dbo
+        name: usp_SearchWidgets
+        parameter_bindings:
+          "@SearchText": body.filter.text
+          "@PageNumber": body.page.number
+          "@PageSize": body.page.size
+    manual_scenarios:
+      - id: search-empty-result
+        request:
+          body:
+            filter:
+              text: no-such-widget
+            page:
+              number: 1
+              size: 20
+        expected:
+          status: 200
+          result_count: 0
